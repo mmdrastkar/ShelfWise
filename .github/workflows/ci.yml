@@ -1,0 +1,35 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: dotnet test tests -c Release
+      - run: npm install -g pnpm@11.25.0
+      - name: Install browser tooling
+        working-directory: frontend
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm exec playwright install --with-deps chromium
+      - name: Start disposable demo
+        run: |
+          printf 'DB_PASSWORD=Sql!7%s\nSEED_PASSWORD=Demo!3%s\nDEMO=true\n' "$(openssl rand -hex 18)" "$(openssl rand -hex 18)" > .env
+          docker compose up -d --build
+          curl --retry 40 --retry-all-errors --retry-delay 3 --fail http://127.0.0.1:5088/api/session
+      - name: Exercise Chromium and SQL Server
+        working-directory: frontend
+        env:
+          BASE_URL: http://127.0.0.1:5088
+        run: pnpm test
+      - if: always()
+        run: docker compose down -v

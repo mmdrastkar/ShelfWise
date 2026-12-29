@@ -1,0 +1,14 @@
+**
+!backend/
+!backend/**/*.cs
+!backend/*.csproj
+!frontend/
+!frontend/src/**
+!frontend/public/**
+!frontend/index.html
+!frontend/package.json
+!frontend/*.yaml
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+backend/obj/
+backend/bin/

@@ -1,0 +1,13 @@
+bin/
+obj/
+node_modules/
+wwwroot/
+dist/
+.env
+*.log
+*.user
+playwright-report/
+test-results/
+.vs/
+.local/
+*.zip
