@@ -237,6 +237,11 @@ input {
   line-height: 1.65;
   text-wrap: balance;
 }
+.developer-credit a:hover,
+.developer-credit a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
 .developer-credit strong {
   font-weight: 700;
   white-space: nowrap;

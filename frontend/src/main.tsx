@@ -272,7 +272,15 @@ function App() {
                 alt=""
               />
               <div>
-                Built by Mohammad Rastkar · <strong>Kyden Studio</strong>
+                Built by{" "}
+                <a
+                  href="https://github.com/mmdrastkar"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Mohammad Rastkar
+                </a>{" "}
+                · <strong>Kyden Studio</strong>
               </div>
             </footer>
           </div>
