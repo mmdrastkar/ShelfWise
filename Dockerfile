@@ -6,17 +6,19 @@ RUN pnpm install --frozen-lockfile
 COPY frontend/ .
 RUN pnpm build
 
-FROM mcr.microsoft.com/dotnet/sdk:10.0 AS api
-WORKDIR /source
-COPY backend/ShelfWise.csproj .
-RUN dotnet restore
-COPY backend/ .
-RUN dotnet publish -c Release --no-restore -o /publish
+FROM rust:1.100-bookworm AS api
+WORKDIR /src
+COPY Cargo.toml Cargo.lock ./
+COPY src ./src
+COPY migrations ./migrations
+COPY database ./database
+COPY docs/openapi.json ./docs/openapi.json
+RUN cargo build --release --locked
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0
+FROM debian:bookworm-slim
 WORKDIR /app
-COPY --from=api /publish .
-COPY --from=ui /ui/dist ./wwwroot
-USER app
-EXPOSE 8080
-ENTRYPOINT ["dotnet","ShelfWise.dll"]
+COPY --from=api /src/target/release/shelfwise .
+COPY --from=ui /ui/dist ./frontend/dist
+USER 10001
+EXPOSE 5088
+ENTRYPOINT ["./shelfwise"]
