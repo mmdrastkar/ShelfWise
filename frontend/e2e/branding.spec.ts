@@ -40,6 +40,8 @@ for (const width of [320, 390, 1440]) {
         );
         await expect(footer).toHaveAttribute("lang", "en");
         await expect(footer).toHaveCSS("direction", "ltr");
+        await expect(mark).toHaveCSS("filter", "none");
+        await expect(mark).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
         const bounds = await mark.evaluate((img: HTMLImageElement) => {
           const box = img.getBoundingClientRect();
           const frame = img.parentElement!.getBoundingClientRect();
@@ -47,7 +49,7 @@ for (const width of [320, 390, 1440]) {
             ratio: box.width / box.height,
             naturalRatio: img.naturalWidth / img.naturalHeight,
             bullOnly:
-              img.src.endsWith("/kyden-gold.webp") &&
+              img.src.endsWith("/kyden.png") &&
               box.top >= frame.top &&
               box.bottom <= frame.bottom + 1 &&
               box.left >= frame.left &&
@@ -55,7 +57,7 @@ for (const width of [320, 390, 1440]) {
             fits: document.documentElement.scrollWidth <= innerWidth,
           };
         });
-        expect(bounds.naturalRatio).toBeCloseTo(71 / 41, 3);
+        expect(bounds.naturalRatio).toBeCloseTo(1748 / 899, 3);
         expect(bounds.ratio).toBeCloseTo(bounds.naturalRatio, 2);
         expect(bounds.bullOnly && bounds.fits).toBeTruthy();
         if (
