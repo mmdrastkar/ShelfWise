@@ -40,16 +40,17 @@ for (const width of [320, 390, 1440]) {
         );
         await expect(footer).toHaveAttribute("lang", "en");
         await expect(footer).toHaveCSS("direction", "ltr");
-        const author = footer.getByRole("link", { name: "Mohammad Rastkar" });
-        await expect(author).toHaveAttribute(
-          "href",
-          "https://github.com/mmdrastkar",
-        );
-        await expect(author).toHaveAttribute("target", "_blank");
-        await expect(author).toHaveCSS(
-          "color",
-          await footer.evaluate((el) => getComputedStyle(el).color),
-        );
+        const color = await footer.evaluate((el) => getComputedStyle(el).color);
+        for (const [name, url] of [
+          ["Mohammad Rastkar", "https://github.com/mmdrastkar"],
+          ["Kyden Studio", "https://www.instagram.com/kydenstudio/"],
+        ]) {
+          const link = footer.getByRole("link", { name, exact: true });
+          await expect(link).toHaveAttribute("href", url);
+          await expect(link).toHaveAttribute("target", "_blank");
+          await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+          await expect(link).toHaveCSS("color", color);
+        }
         await expect(mark).toHaveCSS("filter", "none");
         await expect(mark).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
         const bounds = await mark.evaluate((img: HTMLImageElement) => {

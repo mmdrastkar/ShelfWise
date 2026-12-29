@@ -280,7 +280,16 @@ function App() {
                 >
                   Mohammad Rastkar
                 </a>{" "}
-                · <strong>Kyden Studio</strong>
+                ·{" "}
+                <strong>
+                  <a
+                    href="https://www.instagram.com/kydenstudio/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Kyden Studio
+                  </a>
+                </strong>
               </div>
             </footer>
           </div>

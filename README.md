@@ -2,7 +2,7 @@
 
 A bilingual lending desk for small libraries. Built with Rust, Axum, PostgreSQL 17, React and TypeScript.
 
-Built by **[Mohammad Rastkar](https://github.com/mmdrastkar)** · **Kyden Studio**
+Built by **[Mohammad Rastkar](https://github.com/mmdrastkar)** · **[Kyden Studio](https://www.instagram.com/kydenstudio/)**
 
 [Explore the read-only demo](https://mmdrastkar.github.io/ShelfWise/) using fictional data. Choose a role to explore the interface. For persistent changes, run the full application locally.
 
