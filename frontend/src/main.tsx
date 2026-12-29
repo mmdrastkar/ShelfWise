@@ -1,10 +1,10 @@
-import React, { useState, useEffect } from "react";
+import { Reports } from "./Reports";
+import { useState, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import {
   LibraryBig,
   LayoutDashboard,
   Users,
-  BookOpen,
   Bookmark,
   ArrowLeftRight,
   ChartNoAxesCombined,
@@ -18,13 +18,8 @@ import {
   Search,
   Clock3,
   BookCheck,
-  Star,
   X,
   ChevronRight,
-  Sparkles,
-  ArrowUpRight,
-  ArrowDownToLine,
-  Printer,
   Menu,
   ArrowRight,
   BookMarked,
@@ -52,13 +47,18 @@ type Modal = {
 };
 const logo = (
   <div className="logo">
-    <BookOpen strokeWidth={2.4} />
+    <svg viewBox="0 0 38 38" aria-hidden="true">
+      <path fill="#5bc0de" d="M1 6h8v27H1z" />
+      <path fill="#c9c2e3" d="M12 1h8v32h-8z" />
+      <path fill="#f4d6b0" d="M21 8l8-2 8 25-8 2z" />
+      <path stroke="#0b132b" strokeWidth="1.6" d="M1 12h8m3 14h8m7-1 8-2" />
+    </svg>
     ShelfWise
   </div>
 );
 function App() {
   const [fa, setFa] = useState(localStorage.lang === "fa"),
-    [light, setLight] = useState(localStorage.theme === "light");
+    [light, setLight] = useState(localStorage.theme !== "dark");
   const t = (en: string, ir: string) => (fa ? ir : en);
   const [db, setDB] = useState<Library>(),
     [demo, setDemo] = useState(false),
@@ -75,8 +75,8 @@ function App() {
     login: t("Check your sign-in details.", "مشخصات ورود را بررسی کنید."),
     invalid: t("Check the required fields.", "فیلدها را بررسی کنید."),
     account: t(
-      "Use a unique email and 10+ characters with upper and lowercase, number and symbol.",
-      "ایمیل یکتا و رمز حداقل ۱۰ کاراکتر با عدد، نماد، حروف بزرگ و کوچک وارد کنید.",
+      "Use a unique email and at least 10 characters.",
+      "ایمیل یکتا و رمز حداقل ۱۰ کاراکتر وارد کنید.",
     ),
     queue: t(
       "No eligible copy. Check the queue and existing loans.",
@@ -182,22 +182,13 @@ function App() {
       <main className="login">
         <div className="art">
           {logo}
-          <div>
-            <h1>{t("A home for every story.", "خانه‌ای برای هر داستان")}</h1>
-            <p>
-              {t(
-                "Manage your collection, connect readers and keep books moving.",
-                "کتاب‌ها، اعضا و امانت‌ها را یکجا مدیریت کنید.",
-              )}
-            </p>
-          </div>
+          <img src="/editions.svg" alt="" />
         </div>
         <div className="signin">
           <div className="tools">{tools}</div>
           <div>
             {logo}
-            <h2>{t("Welcome back", "خوش آمدید")}</h2>
-            <p>{t("Sign in to your library", "وارد کتابخانه شوید")}</p>
+            <h2>{t("Library sign in", "ورود به کتابخانه")}</h2>
             <form
               onSubmit={(e) => {
                 e.preventDefault();
@@ -231,7 +222,7 @@ function App() {
             {demo && (
               <>
                 <div className="divider">
-                  {t("Try a demo workspace", "ورود آزمایشی")}
+                  {t("Explore a demo role", "ورود آزمایشی")}
                 </div>
                 <div className="demos">
                   {["admin", "desk", "alex"].map((v, i) => (
@@ -391,10 +382,20 @@ function App() {
             {list.map((l) => (
               <tr key={l.id}>
                 <td>
-                  <strong>{l.title}</strong>
-                  <small>
-                    #{l.copyId} · {date(l.borrowed)}
-                  </small>
+                  <div className="titlecell">
+                    <div
+                      className={"mini c" + (l.bookId % 6)}
+                      aria-hidden="true"
+                    >
+                      <i />
+                    </div>
+                    <div>
+                      <strong>{l.title}</strong>
+                      <small>
+                        #{l.copyId} · {date(l.borrowed)}
+                      </small>
+                    </div>
+                  </div>
                 </td>
                 <td>{l.name}</td>
                 <td>{date(l.due)}</td>
@@ -691,10 +692,7 @@ function App() {
               {!u &&
                 field(
                   "password",
-                  t(
-                    "Password · 10+ characters, Aa1!",
-                    "رمز عبور · حداقل ۱۰ حرف، Aa1!",
-                  ),
+                  t("Password · 10+ characters", "رمز عبور · حداقل ۱۰ حرف"),
                   undefined,
                   "password",
                 )}
@@ -757,131 +755,6 @@ function App() {
     </dialog>
   );
 
-  const monthly = Array.from({ length: 6 }, (_, i) => {
-    const d = new Date(today);
-    d.setUTCDate(1);
-    d.setUTCMonth(d.getUTCMonth() - 5 + i);
-    return {
-      label: d.toLocaleDateString(fa ? "fa-IR-u-ca-gregory" : "en", {
-        month: "short",
-        timeZone: "UTC",
-      }),
-      value: loans.filter((l) =>
-        l.borrowed.startsWith(d.toISOString().slice(0, 7)),
-      ).length,
-    };
-  });
-  function ranking(items: string[]) {
-    const ranked = Object.entries(
-      items.reduce<Record<string, number>>((a, v) => {
-        a[v] = (a[v] || 0) + 1;
-        return a;
-      }, {}),
-    )
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 5);
-    return ranked.length
-      ? ranked.map(([title, n]) => (
-          <div className="line row" key={title}>
-            {title}
-            <b>{n}</b>
-          </div>
-        ))
-      : empty;
-  }
-  const reports = (
-    <>
-      <div className="actions">
-        <button onClick={() => window.print()}>
-          <Printer />
-          {t("Print / PDF", "چاپ / PDF")}
-        </button>
-        <button
-          onClick={() =>
-            run(async () => {
-              const write = (await import("write-excel-file")).default;
-              await write(
-                [
-                  [
-                    "Book",
-                    "Copy",
-                    "Borrower",
-                    "Issued",
-                    "Due",
-                    "Returned",
-                    "Fine USD",
-                  ],
-                  ...loans.map((l) => [
-                    l.title,
-                    String(l.copyId),
-                    l.name,
-                    l.borrowed,
-                    l.due,
-                    l.returned || "",
-                    String(l.cents / 100),
-                  ]),
-                ].map((row) => row.map((value) => ({ type: String, value }))),
-                { fileName: "ShelfWise.xlsx" },
-              );
-            })
-          }
-        >
-          <ArrowDownToLine />
-          Excel
-        </button>
-      </div>
-      <div className="grid gap-5 md:grid-cols-2">
-        <article>
-          <h2>{t("Monthly loans", "امانت ماهانه")}</h2>
-          <div className="chart">
-            {monthly.map((m) => (
-              <div key={m.label}>
-                {m.value}
-                <i
-                  style={{
-                    height:
-                      (130 * m.value) /
-                      Math.max(...monthly.map((m) => m.value), 1),
-                  }}
-                />
-                {m.label}
-              </div>
-            ))}
-          </div>
-        </article>
-        <article>
-          <h2>{t("Collection usage", "استفاده از مجموعه")}</h2>
-          {[
-            t("On-time returns", "بازگشت به‌موقع"),
-            t("Copies in use", "نسخه‌های در امانت"),
-          ].map((label, i) => {
-            const done = loans.filter((x) => x.returned);
-            const n = i
-              ? active.length
-              : done.filter((l) => l.returned! <= l.due).length;
-            const total = i ? Number(stats[0][1]) : done.length;
-            return (
-              <div className="metric" key={label}>
-                <div className="line">
-                  {label}
-                  <b>{total ? Math.round((n / total) * 100) + "%" : "—"}</b>
-                </div>
-                <progress value={n} max={total || 1} />
-              </div>
-            );
-          })}
-        </article>
-        <article>
-          <h2>{t("Most borrowed", "محبوب‌ترین کتاب‌ها")}</h2>
-          {ranking(loans.map((l) => l.title))}
-        </article>
-        <article>
-          <h2>{t("Top borrowers", "فعال‌ترین اعضا")}</h2>
-          {ranking(loans.map((l) => l.name))}
-        </article>
-      </div>
-    </>
-  );
   return (
     <div className="shell">
       {menu && (
@@ -946,6 +819,7 @@ function App() {
             <Menu />
           </button>
           <h2>{t(pages[page][0], pages[page][1])}</h2>
+          <time>{date(today)}</time>
           <div className="tools">
             {tools}
             <button
@@ -962,26 +836,25 @@ function App() {
           {error && !modal && <p role="alert">{error}</p>}
           {page === 0 && (
             <>
-              <div className="banner">
-                <div>
-                  <p>{date(today)}</p>
-                  <h1>
-                    {t("Welcome back, ", "خوش آمدید، ")}
-                    {me.name.split(" ")[0]}
-                  </h1>
-                  <div className="actions">
-                    {staff ? (
-                      <>
-                        {add("issue", t("New loan", "امانت جدید"))}
-                        {add("book", t("Add book", "افزودن کتاب"))}
-                      </>
-                    ) : (
-                      <button className="primary" onClick={() => go(1)}>
-                        {t("Explore books", "مشاهده کتاب‌ها")}
-                        <ArrowRight />
+              <div className="line titlebar">
+                <h1>
+                  {staff
+                    ? t("Circulation desk", "میز امانت")
+                    : t("My bookshelf", "کتابخانهٔ من")}
+                </h1>
+                <div className="actions">
+                  {staff ? (
+                    <>
+                      <button onClick={() => open({ kind: "book" })}>
+                        {t("Add book", "افزودن کتاب")}
                       </button>
-                    )}
-                  </div>
+                      {add("issue", t("New loan", "امانت جدید"))}
+                    </>
+                  ) : (
+                    <button className="primary" onClick={() => go(1)}>
+                      {t("Browse catalog", "مشاهدهٔ کتاب‌ها")}
+                    </button>
+                  )}
                 </div>
               </div>
               <div className="stats">
@@ -999,7 +872,6 @@ function App() {
                       <small>{label}</small>
                       <b>{n}</b>
                     </div>
-                    <ArrowUpRight />
                   </button>
                 ))}
               </div>
@@ -1012,14 +884,15 @@ function App() {
                       <ChevronRight />
                     </button>
                   </div>
-                  {loanTable(active.slice(0, 5))}
+                  {loanTable(
+                    [...active]
+                      .sort((a, b) => a.due.localeCompare(b.due))
+                      .slice(0, 6),
+                  )}
                 </article>
               ) : (
                 <>
-                  <h2>
-                    <Sparkles />
-                    {t("Picked for you", "پیشنهاد برای شما")}
-                  </h2>
+                  <h2>{t("Picked for you", "پیشنهاد برای شما")}</h2>
                   {cards(picks)}
                   <article>
                     <h2>{t("My loans", "امانت‌های من")}</h2>
@@ -1162,7 +1035,7 @@ function App() {
               </article>
             </>
           )}
-          {page === 5 && reports}
+          {page === 5 && <Reports db={db} fa={fa} run={run} />}
           {page === 6 && (
             <article>
               {db.audit.map((a, i) => (

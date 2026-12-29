@@ -1,26 +1,26 @@
 @import "tailwindcss";
 :root {
-  --bg: #0e0b1d;
-  --card: #19152d;
-  --hover: #2a1e4d;
-  --edge: #3a3a52;
-  --accent: #b7a4ff;
-  --btn: #c9bcff;
-  --ink: #faf9ff;
+  --bg: #0b132b;
+  --ink: #fcfaf5;
+  --card: #1c2541;
+  --edge: #3a506b;
+  --accent: #5bc0de;
+  --btn: #c9c2e3;
   --sub: #c9c2e3;
   --purple: #5a3b8c;
   --lav: #8b7cc7;
+  --hover: #303b5b;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
-  --bg: #f6f5fb;
-  --ink: #161127;
-  --card: white;
-  --edge: #dfdeed;
-  --hover: #eee9ff;
-  --accent: #67479d;
-  --sub: #625e75;
-  --btn: #c9bcff;
+  --bg: #f7f6f1;
+  --ink: #0b132b;
+  --card: #fffefa;
+  --edge: #deded9;
+  --hover: #eceaf3;
+  --accent: #5a3b8c;
+  --sub: #455774;
+  --btn: #1c2541;
   color-scheme: light;
 }
 body {
@@ -180,22 +180,17 @@ input {
   min-height: 100dvh;
 }
 .art {
-  background:
-    linear-gradient(180deg, #100c27ed, transparent 56%),
-    url("/night.svg") center bottom/auto 76% no-repeat,
-    #291f4a;
-  padding: 8%;
-  color: white;
-  position: relative;
+  background: #0b132b;
+  display: flex;
+  flex-direction: column;
+  padding: 6%;
+  color: #f8f4ed;
+  justify-content: space-between;
 }
-.art > div:last-child {
-  margin-top: 12%;
-  max-width: 490px;
-}
-.art p {
-  font-size: 17px;
-  margin-top: 14px;
-  color: #ddd6ff;
+.art img {
+  width: 100%;
+  height: 78vh;
+  object-fit: contain;
 }
 .signin {
   display: grid;
@@ -343,38 +338,6 @@ header i {
   padding: 28px 4% 55px;
   grid-template-columns: minmax(0, 1fr);
 }
-.banner {
-  padding: 36px 4%;
-  background:
-    linear-gradient(90deg, #2a1e4d 12%, #2a1e4df5 36%, transparent 73%),
-    url("/night.svg") right 60%/60% auto no-repeat,
-    #2a1e4d;
-  border: 1px solid #544280;
-  border-radius: 22px;
-  color: white;
-  min-height: 222px;
-  display: flex;
-  align-items: center;
-}
-.banner p {
-  color: #d9d0ef;
-  margin-bottom: 10px;
-}
-.banner .actions {
-  margin-top: 26px;
-}
-.banner button:not(.primary) {
-  background: #ffffff17;
-  border: 1px solid #ffffff36;
-}
-[dir="rtl"] .banner,
-[dir="rtl"] .banner > div,
-[dir="rtl"] .text svg {
-  transform: scaleX(-1);
-}
-[dir="rtl"] .banner {
-  justify-content: flex-end;
-}
 .stats {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -387,44 +350,6 @@ dialog {
   border: 1px solid color-mix(in srgb, var(--edge), transparent 30%);
   border-radius: 18px;
   background: var(--card);
-}
-.stats button {
-  text-align: start;
-  justify-content: start;
-  padding: 22px 8%;
-  gap: 14px;
-}
-.stats button > svg {
-  margin-inline-start: auto;
-  align-self: start;
-  color: var(--sub);
-  width: 16px;
-}
-.stats span {
-  border-radius: 14px;
-  padding: 13px;
-  background: #8b7cc72b;
-}
-.stats span svg {
-  width: 24px;
-  height: 24px;
-}
-.stats button:nth-child(2) span {
-  background: #54daba1a;
-  color: #54bba4;
-}
-.stats button:nth-child(3) span {
-  background: #608ee922;
-  color: #86a3fa;
-}
-.stats button:last-child span {
-  background: #ee896c22;
-  color: #ea947c;
-}
-.stats b {
-  font-size: 27px;
-  line-height: 1.25;
-  display: block;
 }
 article {
   padding: 22px 26px;
@@ -589,29 +514,25 @@ td button,
   margin: 0;
 }
 .c1 {
-  background: linear-gradient(155deg, #eda354, #a83c27 62%, #391931);
-}
-.c1 i {
-  background: #ffcf89;
-  width: 52px;
-  height: 52px;
-  left: 30px;
+  background: #7a2e6f;
 }
 .c2 {
-  background: #f5e7cf;
-  color: #45311d;
-}
-.c2 i {
-  background: radial-gradient(#b78b3f 1.5px, transparent 2px) 0/6px 6px;
+  background: #f4d6b0;
+  color: #1c2541;
 }
 .c3 {
-  background: linear-gradient(#101a41, #29608a);
+  background: #2a1e4d;
 }
 .c4 {
-  background: linear-gradient(140deg, #103b47, #287486 65%, #f08b49);
+  background: #5bc0de;
+  color: #0b132b;
 }
 .c5 {
-  background: linear-gradient(50deg, #892d32, #e67c54);
+  background: #ff6b6b;
+  color: #0b132b;
+}
+.c0 {
+  background: #5a3b8c;
 }
 .row {
   padding: 16px 0;
@@ -702,9 +623,6 @@ progress {
   .stats button {
     padding: 14px;
   }
-  .banner {
-    background-size: cover, cover;
-  }
 }
 @media (max-width: 870px) {
   aside {
@@ -728,12 +646,9 @@ progress {
     display: block;
   }
   .art {
-    height: 215px;
-    padding: 24px;
-    background-size: cover, cover;
-    background-position: center 56%;
+    padding: 22px 6%;
   }
-  .art > div:last-child {
+  .art img {
     display: none;
   }
   .signin {
@@ -777,55 +692,6 @@ progress {
   }
   .shelf > button > div {
     padding: 12px 0;
-  }
-  .stats span {
-    padding: 8px;
-  }
-  .stats span svg {
-    width: 18px;
-    height: 18px;
-  }
-  .stats button > svg {
-    display: none;
-  }
-  .stats button {
-    gap: 9px;
-    padding: 12px 8px;
-  }
-  .stats b {
-    font-size: 22px;
-  }
-  .stats small {
-    font-size: 11px;
-  }
-  .banner {
-    padding: 22px 15px;
-    min-height: 190px;
-    background-image:
-      linear-gradient(90deg, #2a1e4d 0%, #2a1e4dbb 47%, transparent),
-      url("/night.svg");
-  }
-  .banner h1 {
-    font-size: 23px;
-  }
-  .banner button {
-    font-size: 12px;
-    padding: 10px;
-  }
-  .banner button:not(.primary) {
-    background: #2a1e4d;
-  }
-  article {
-    padding: 14px;
-  }
-  .line {
-    gap: 8px;
-  }
-  .detail {
-    flex-wrap: wrap;
-  }
-  .searchbar {
-    width: 100%;
   }
   .signin .icon {
     font-size: 12px;
@@ -881,5 +747,308 @@ progress {
     --ink: black;
     --sub: #333;
     print-color-adjust: exact;
+  }
+}
+
+/* The superellipse approaches the straight edge with zero curvature.
+   Use smaller circular corners where corner-shape isn't supported. */
+button,
+select,
+input,
+.search,
+.status,
+.profile span,
+.toast,
+.shelf > button > div {
+  border-radius: 9px;
+}
+dialog,
+article,
+.stats,
+.shelf > button {
+  border-radius: 15px;
+}
+@supports (corner-shape: squircle) {
+  button,
+  select,
+  input,
+  .search,
+  .status,
+  .profile span,
+  .toast,
+  .shelf > button > div,
+  dialog,
+  article,
+  .stats,
+  .shelf > button {
+    corner-shape: squircle;
+    border-radius: 16px;
+  }
+  dialog,
+  article,
+  .stats,
+  .shelf > button {
+    border-radius: 28px;
+  }
+  .status,
+  td button,
+  .row button {
+    border-radius: 12px;
+  }
+}
+:lang(en):is(h1, .logo, .signin h2) {
+  font-family: Georgia, serif;
+  font-weight: normal;
+  letter-spacing: -0.035em;
+}
+.logo {
+  font-size: 31px;
+}
+.logo svg {
+  height: 33px;
+  width: 33px;
+}
+aside {
+  background: #0b132b;
+  color: #faf9f2;
+  --sub: #c9c2e3;
+  --edge: #3a506b;
+  --accent: #c9c2e3;
+  --hover: #1c2541;
+}
+nav .selected {
+  background: #c9c2e3;
+  color: #0b132b;
+}
+nav .selected small {
+  color: white;
+}
+.primary,
+.toast {
+  background: var(--btn);
+  color: var(--bg);
+}
+header {
+  height: 70px;
+}
+header h2 {
+  font-size: 15px;
+}
+time {
+  color: var(--sub);
+  border-inline-start: 1px solid var(--edge);
+  padding-inline-start: 20px;
+  margin-inline-start: 12px;
+  font-size: 13px;
+}
+.titlebar h1 {
+  font-size: clamp(30px, 3.4vw, 47px);
+}
+.content {
+  padding-top: 36px;
+  gap: 26px;
+}
+.stats {
+  gap: 0;
+  border: 1px solid var(--edge);
+  background: var(--card);
+  padding: 18px 0;
+}
+.stats button {
+  border: 0;
+  align-items: start;
+  justify-content: start;
+  text-align: start;
+  padding: 0 12%;
+  gap: 12px;
+  position: relative;
+}
+.stats button + button:before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  inset-block: 4px;
+  width: 1px;
+  background: var(--edge);
+}
+.stats button:hover {
+  box-shadow: none;
+  background: var(--hover);
+}
+.stats span {
+  color: var(--sub);
+  background: none;
+  padding: 0;
+  margin-top: 2px;
+}
+.stats button:last-child span {
+  color: #ff6b6b;
+}
+.stats b {
+  font-size: 31px;
+  font-weight: 650;
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.stats small {
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+.titlecell {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.mini {
+  width: 32px;
+  height: 45px;
+  flex: none;
+  border-radius: 2px 4px 4px 2px;
+  box-shadow: inset 3px 0 #0b132b22;
+  position: relative;
+  overflow: hidden;
+}
+.mini i {
+  position: absolute;
+  inset: 10px 6px;
+  border-block: 2px solid currentColor;
+}
+.mini.c1 i,
+.mini.c0 i,
+.mini.c3 i {
+  color: #f4d6b0;
+}
+.mini.c2 i,
+.mini.c5 i {
+  border-radius: 50%;
+  border: 4px double;
+}
+.mini.c4 i,
+.mini.c1 i {
+  transform: rotate(-28deg);
+  background: repeating-linear-gradient(
+    currentColor 0 1px,
+    transparent 1px 5px
+  );
+}
+.status {
+  font-weight: 700;
+  color: var(--sub);
+  background: var(--hover);
+}
+.status.s1 {
+  background: #f4d7d4;
+  color: #882c37;
+}
+.status.s3 {
+  background: #f4d6b0;
+  color: #6a3802;
+}
+td button {
+  background: none;
+  padding: 6px;
+  color: var(--accent);
+  font-size: 13px;
+}
+td button:first-child {
+  border: 1px solid var(--edge);
+  padding: 7px 14px;
+  color: var(--ink);
+}
+td {
+  font-size: 14px;
+}
+td strong {
+  font-weight: 750;
+}
+td:first-child {
+  width: 30%;
+}
+td:last-child {
+  width: 19%;
+}
+.shelf > button > .status {
+  padding: 3px 0;
+  background: none;
+}
+.cover i {
+  top: 48%;
+}
+.cover.c2 i,
+.cover.c4 i,
+.cover.c5 i {
+  background: repeating-radial-gradient(
+    ellipse,
+    #1c2541 0 1px,
+    transparent 2px 5px
+  );
+}
+.signin h2 {
+  font-size: 38px;
+}
+[dir="rtl"] .text svg {
+  transform: scaleX(-1);
+}
+@media (max-width: 1120px) {
+  .stats {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stats button {
+    padding: 0 8%;
+    gap: 7px;
+  }
+  .stats span {
+    display: none;
+  }
+  td {
+    font-size: 13px;
+  }
+}
+@media (max-width: 870px) {
+  .signin h2 {
+    font-size: 26px;
+  }
+  .signin {
+    padding-top: 85px;
+  }
+}
+@media (max-width: 650px) {
+  time {
+    display: none;
+  }
+  .content {
+    padding-top: 20px;
+    gap: 16px;
+  }
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 15px;
+    padding: 14px 0;
+  }
+  .stats button:nth-child(3):before {
+    display: none;
+  }
+  .stats span {
+    display: block;
+  }
+  .stats b {
+    font-size: 23px;
+  }
+  .stats small {
+    font-size: 12px;
+  }
+  td:first-child,
+  td:last-child {
+    width: auto;
+  }
+  .titlecell {
+    gap: 8px;
+  }
+  td:last-child .actions {
+    justify-content: end;
+  }
+  .titlebar h1 {
+    font-size: 29px;
   }
 }
