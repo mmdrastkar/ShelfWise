@@ -245,8 +245,9 @@ input {
   width: 72px;
   flex: none;
   height: auto;
-  border-radius: 10px;
-  corner-shape: squircle;
+}
+:root[data-theme="light"] .developer-credit img {
+  filter: saturate(1.6) brightness(0.79);
 }
 .divider {
   display: flex;

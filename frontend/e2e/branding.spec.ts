@@ -10,6 +10,22 @@ for (const width of [320, 390, 1440]) {
     const mark = footer.locator("img");
     await expect(footer).toBeVisible();
     await mark.evaluate((image: HTMLImageElement) => image.decode());
+    const transparent = await mark.evaluate((image: HTMLImageElement) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const ctx = canvas.getContext("2d")!;
+      ctx.drawImage(image, 0, 0);
+      const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
+      let clear = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        if (data[i + 3] === 0) clear++;
+        if (data[i + 3] > 32 && data[i] < 115) return false;
+      }
+      const fraction = clear / (canvas.width * canvas.height);
+      return fraction > 0.35 && fraction < 0.75;
+    });
+    expect(transparent).toBe(true);
     await expect(page.locator(".art .logo")).toHaveText("ShelfWise");
     for (const lang of ["en", "fa"]) {
       if (lang === "fa") await page.getByLabel("Language").click();
@@ -31,7 +47,7 @@ for (const width of [320, 390, 1440]) {
             ratio: box.width / box.height,
             naturalRatio: img.naturalWidth / img.naturalHeight,
             bullOnly:
-              img.src.endsWith("/kyden-bull.webp") &&
+              img.src.endsWith("/kyden-gold.webp") &&
               box.top >= frame.top &&
               box.bottom <= frame.bottom + 1 &&
               box.left >= frame.left &&
@@ -39,7 +55,7 @@ for (const width of [320, 390, 1440]) {
             fits: document.documentElement.scrollWidth <= innerWidth,
           };
         });
-        expect(bounds.naturalRatio).toBeCloseTo(31 / 18, 3);
+        expect(bounds.naturalRatio).toBeCloseTo(71 / 41, 3);
         expect(bounds.ratio).toBeCloseTo(bounds.naturalRatio, 2);
         expect(bounds.bullOnly && bounds.fits).toBeTruthy();
         if (

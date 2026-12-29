@@ -266,9 +266,9 @@ function App() {
             )}
             <footer className="developer-credit" lang="en" dir="ltr">
               <img
-                src={import.meta.env.BASE_URL + "kyden-bull.webp"}
-                width="620"
-                height="360"
+                src={import.meta.env.BASE_URL + "kyden-gold.webp"}
+                width="568"
+                height="328"
                 alt=""
               />
               <div>
