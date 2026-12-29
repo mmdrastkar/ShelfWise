@@ -5,11 +5,11 @@
   --card: #1c2541;
   --edge: #3a506b;
   --accent: #5bc0de;
-  --btn: #c9c2e3;
-  --sub: #c9c2e3;
-  --purple: #5a3b8c;
-  --lav: #8b7cc7;
-  --hover: #303b5b;
+  --btn: #5bc0de;
+  --sub: #d5e5ed;
+  --ocean: #145675;
+  --focus: #388ba9;
+  --hover: #263e55;
   color-scheme: dark;
 }
 :root[data-theme="light"] {
@@ -17,9 +17,9 @@
   --ink: #0b132b;
   --card: #fffefa;
   --edge: #deded9;
-  --hover: #eceaf3;
-  --accent: #5a3b8c;
-  --sub: #455774;
+  --hover: #e5eef1;
+  --accent: #145675;
+  --sub: #3a506b;
   --btn: #1c2541;
   color-scheme: light;
 }
@@ -63,7 +63,7 @@ button {
 }
 button:hover {
   filter: brightness(1.14);
-  box-shadow: 0 0 0 1px var(--lav);
+  box-shadow: 0 0 0 1px var(--focus);
 }
 button:disabled {
   opacity: 0.55;
@@ -106,7 +106,7 @@ h3 {
   width: 35px;
   height: 35px;
   color: var(--btn);
-  fill: #8b7cc747;
+  fill: #388ba947;
 }
 small,
 p {
@@ -119,7 +119,7 @@ small {
 .primary,
 .toast {
   background: var(--btn);
-  color: #201538;
+  color: #0b132b;
 }
 .icon,
 .text,
@@ -151,7 +151,7 @@ select,
 }
 input:focus,
 select:focus {
-  outline: 2px solid var(--lav);
+  outline: 2px solid var(--focus);
 }
 form,
 label {
@@ -224,6 +224,38 @@ input {
   top: 24px;
   inset-inline-end: 32px;
 }
+.developer-credit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 36px;
+  padding-block-start: 20px;
+  border-top: 1px solid var(--edge);
+  color: var(--sub);
+  font-size: 12px;
+  line-height: 1.65;
+  text-wrap: balance;
+}
+.developer-credit bdi {
+  font-weight: 700;
+  white-space: nowrap;
+}
+/* Only the outer texture is clipped. Keep both the bull and カイデン intact. */
+.developer-credit > span {
+  flex: 0 0 72px;
+  height: 60px;
+  display: grid;
+  place-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  corner-shape: squircle;
+}
+.developer-credit img {
+  width: 136px;
+  max-width: none;
+  height: auto;
+}
 .divider {
   display: flex;
   gap: 16px;
@@ -291,7 +323,7 @@ nav small {
 }
 .selected,
 nav .selected {
-  background: var(--purple);
+  background: var(--ocean);
   color: #fff;
 }
 .profile {
@@ -388,8 +420,8 @@ td button,
   color: var(--accent);
 }
 .status {
-  background: #58c5ad19;
-  color: #4fba9e;
+  background: #5bc0de19;
+  color: #5bc0de;
   border-radius: 16px;
   font-size: 12px;
   font-weight: 750;
@@ -410,7 +442,7 @@ td button,
   background: #eab3751c;
 }
 [data-theme="light"] .status:not(.s1, .s2, .s3) {
-  color: #187159;
+  color: #145675;
 }
 [data-theme="light"] .s1,
 [data-theme="light"] [role="alert"] {
@@ -480,7 +512,7 @@ td button,
     0 9px 18px #0004,
     inset 6px 0 2px #0003;
   object-fit: cover;
-  background: #5a3b8c;
+  background: #145675;
   color: white;
   display: flex;
   flex-direction: column;
@@ -514,14 +546,14 @@ td button,
   margin: 0;
 }
 .c1 {
-  background: #7a2e6f;
+  background: #944421;
 }
 .c2 {
   background: #f4d6b0;
   color: #1c2541;
 }
 .c3 {
-  background: #2a1e4d;
+  background: #103448;
 }
 .c4 {
   background: #5bc0de;
@@ -532,7 +564,7 @@ td button,
   color: #0b132b;
 }
 .c0 {
-  background: #5a3b8c;
+  background: #145675;
 }
 .row {
   padding: 16px 0;
@@ -559,7 +591,7 @@ dialog {
 }
 dialog::backdrop,
 .shade {
-  background: #090619b5;
+  background: #0b132bb5;
   backdrop-filter: blur(5px);
 }
 .detail {
@@ -602,7 +634,7 @@ dialog p {
 .chart i {
   display: block;
   width: 28px;
-  background: linear-gradient(var(--accent), var(--purple));
+  background: linear-gradient(var(--accent), var(--ocean));
   border-radius: 6px;
   margin: 6px auto;
 }
@@ -610,7 +642,7 @@ dialog p {
   margin-top: 30px;
 }
 progress {
-  accent-color: var(--lav);
+  accent-color: var(--focus);
   width: 100%;
 }
 .mobile {
@@ -811,13 +843,13 @@ article,
 aside {
   background: #0b132b;
   color: #faf9f2;
-  --sub: #c9c2e3;
+  --sub: #d5e5ed;
   --edge: #3a506b;
-  --accent: #c9c2e3;
+  --accent: #d5e5ed;
   --hover: #1c2541;
 }
 nav .selected {
-  background: #c9c2e3;
+  background: #5bc0de;
   color: #0b132b;
 }
 nav .selected small {
@@ -1051,4 +1083,61 @@ td:last-child {
   .titlebar h1 {
     font-size: 29px;
   }
+}
+
+.cover.c1 i {
+  border-radius: 50%;
+  background: #f4d6b0;
+  width: 44px;
+  height: 44px;
+  left: 34px;
+  top: 45%;
+}
+.cover.c3 i {
+  border-radius: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #5bc0de 0 4px,
+    transparent 4px 9px
+  );
+  transform: none;
+}
+.cover.c4 i {
+  background: #0b132b;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  transform: none;
+  border-radius: 0;
+}
+.cover.c5 i {
+  background: repeating-linear-gradient(
+    0deg,
+    #0b132b 0 3px,
+    transparent 3px 7px
+  );
+  transform: rotate(18deg);
+}
+.cover.c0 i {
+  border-radius: 0;
+  transform: none;
+  background: repeating-linear-gradient(
+    45deg,
+    #5bc0de 0 8px,
+    transparent 8px 16px
+  );
+}
+.cover span {
+  font-size: 14px;
+}
+.cover {
+  padding-top: 12px;
+}
+
+.preview {
+  font-size: 13px;
+  color: var(--sub);
+  border-bottom: 1px solid var(--edge);
+  padding-bottom: 12px;
+}
+.preview button {
+  padding: 6px 12px;
 }

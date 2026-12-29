@@ -11,12 +11,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
       - run: cargo test --locked
+      - run: cargo run --locked --example evaluate
       - run: npm install -g pnpm@11.25.0
       - name: Install browser tooling
         working-directory: frontend
         run: |
           pnpm install --frozen-lockfile
+          pnpm exec prettier --check src e2e
           pnpm exec playwright install --with-deps chromium
       - name: Start disposable demo
         run: |

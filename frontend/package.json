@@ -1,5 +1,7 @@
 {
   "name": "shelfwise",
+  "author": "Mohammad Rastkar (Kyden Studio)",
+  "license": "MIT",
   "private": true,
   "type": "module",
   "scripts": {

@@ -1,5 +1,6 @@
 [package]
 name = "shelfwise"
+authors = ["Mohammad Rastkar (Kyden Studio)"]
 version = "1.0.0"
 edition = "2024"
 license = "MIT"

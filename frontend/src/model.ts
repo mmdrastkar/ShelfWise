@@ -58,6 +58,8 @@ export type Library = {
   audit: { at: string; name: string; action: string; target: number }[];
 };
 export async function api(path: string, body?: object) {
+  if (import.meta.env.MODE === "preview")
+    return (await import("./preview")).preview(path, body);
   const response = await fetch(
     "/api/" + path,
     body

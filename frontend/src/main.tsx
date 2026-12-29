@@ -29,6 +29,7 @@ import "@fontsource-variable/manrope";
 import "@fontsource-variable/vazirmatn";
 import "./style.css";
 import { api, type Library, type Book, type Loan, type User } from "./model";
+const preview = import.meta.env.MODE === "preview";
 const pages = [
   ["Overview", "پیشخوان", LayoutDashboard],
   ["Catalog", "کتابخانه", LibraryBig],
@@ -49,7 +50,7 @@ const logo = (
   <div className="logo">
     <svg viewBox="0 0 38 38" aria-hidden="true">
       <path fill="#5bc0de" d="M1 6h8v27H1z" />
-      <path fill="#c9c2e3" d="M12 1h8v32h-8z" />
+      <path fill="#d5e5ed" d="M12 1h8v32h-8z" />
       <path fill="#f4d6b0" d="M21 8l8-2 8 25-8 2z" />
       <path stroke="#0b132b" strokeWidth="1.6" d="M1 12h8m3 14h8m7-1 8-2" />
     </svg>
@@ -72,6 +73,16 @@ function App() {
     [busy, setBusy] = useState(false),
     [toast, setToast] = useState("");
   const messages: Record<string, string> = {
+    readonly: t(
+      "Read-only preview. Run locally to save changes.",
+      "پیش‌نمایش فقط خواندنی است. برای ذخیره، نسخهٔ محلی را اجرا کنید.",
+    ),
+    current: t("Current password is incorrect.", "رمز فعلی درست نیست."),
+    different: t("Choose a different password.", "رمز متفاوتی انتخاب کنید."),
+    throttled: t(
+      "Too many attempts. Try again in five minutes.",
+      "تعداد تلاش‌ها زیاد است. پنج دقیقه بعد دوباره امتحان کنید.",
+    ),
     login: t("Check your sign-in details.", "مشخصات ورود را بررسی کنید."),
     invalid: t("Check the required fields.", "فیلدها را بررسی کنید."),
     account: t(
@@ -182,42 +193,48 @@ function App() {
       <main className="login">
         <div className="art">
           {logo}
-          <img src="/editions.svg" alt="" />
+          <img src={import.meta.env.BASE_URL + "editions.svg"} alt="" />
         </div>
         <div className="signin">
           <div className="tools">{tools}</div>
           <div>
             {logo}
-            <h2>{t("Library sign in", "ورود به کتابخانه")}</h2>
-            <form
-              onSubmit={(e) => {
-                e.preventDefault();
-                login(Object.fromEntries(new FormData(e.currentTarget)));
-              }}
-            >
-              <label>
-                {t("Email address", "ایمیل")}
-                <input
-                  required
-                  name="email"
-                  type="email"
-                  autoComplete="username"
-                />
-              </label>
-              <label>
-                {t("Password", "رمز عبور")}
-                <input
-                  required
-                  name="password"
-                  type="password"
-                  autoComplete="current-password"
-                />
-              </label>
-              <button className="primary" disabled={busy}>
-                {t("Sign in", "ورود")}
-                <ArrowRight />
-              </button>
-            </form>
+            <h2>
+              {preview
+                ? t("Read-only demo", "دموی فقط خواندنی")
+                : t("Library sign in", "ورود به کتابخانه")}
+            </h2>
+            {!preview && (
+              <form
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  login(Object.fromEntries(new FormData(e.currentTarget)));
+                }}
+              >
+                <label>
+                  {t("Email address", "ایمیل")}
+                  <input
+                    required
+                    name="email"
+                    type="email"
+                    autoComplete="username"
+                  />
+                </label>
+                <label>
+                  {t("Password", "رمز عبور")}
+                  <input
+                    required
+                    name="password"
+                    type="password"
+                    autoComplete="current-password"
+                  />
+                </label>
+                <button className="primary" disabled={busy}>
+                  {t("Sign in", "ورود")}
+                  <ArrowRight />
+                </button>
+              </form>
+            )}
             {error && <p role="alert">{error}</p>}
             {demo && (
               <>
@@ -247,6 +264,25 @@ function App() {
                 </div>
               </>
             )}
+            <footer className="developer-credit">
+              <span aria-hidden="true">
+                <img
+                  src={import.meta.env.BASE_URL + "kyden-studio.webp"}
+                  width="520"
+                  height="400"
+                  alt=""
+                />
+              </span>
+              <div>
+                {t(
+                  "Built by Mohammad Rastkar · ",
+                  "طراحی و توسعه: محمد رستکار | ",
+                )}
+                <bdi dir="ltr" lang="en">
+                  Kyden Studio
+                </bdi>
+              </div>
+            </footer>
           </div>
         </div>
       </main>
@@ -496,6 +532,7 @@ function App() {
     renew: t("Renew for 14 days?", "۱۴ روز تمدید شود؟"),
     paid: t("Mark fine as paid?", "پرداخت جریمه ثبت شود؟"),
     cancel: t("Cancel reservation?", "رزرو لغو شود؟"),
+    password: t("Change password", "تغییر رمز عبور"),
     notifications: t("Notifications", "اعلان‌ها"),
     detail: t("Book details", "جزئیات کتاب"),
   };
@@ -626,6 +663,57 @@ function App() {
             <button disabled={busy}>{t("Save rating", "ثبت امتیاز")}</button>
           </form>
         </>
+      ) : k === "password" ? (
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            const values = Object.fromEntries(new FormData(e.currentTarget));
+            run(async () => {
+              await api("password", values);
+              setDB(undefined);
+              go(0);
+              fail(
+                t(
+                  "Password changed. Sign in again.",
+                  "رمز تغییر کرد. دوباره وارد شوید.",
+                ),
+              );
+            });
+          }}
+        >
+          <label>
+            {t("Current password", "رمز فعلی")}
+            <input
+              autoComplete="current-password"
+              type="password"
+              name="current"
+              required
+            />
+          </label>
+          <label>
+            {t(
+              "New password (10–128 characters)",
+              "رمز جدید (۱۰ تا ۱۲۸ کاراکتر)",
+            )}
+            <input
+              autoComplete="new-password"
+              type="password"
+              name="password"
+              minLength={10}
+              maxLength={128}
+              required
+            />
+          </label>
+          <p>
+            {t(
+              "All sessions will be signed out.",
+              "تمام نشست‌ها بسته می‌شوند.",
+            )}
+          </p>
+          <button className="primary" disabled={busy}>
+            {t("Change password", "تغییر رمز عبور")}
+          </button>
+        </form>
       ) : k === "notifications" ? (
         <>
           {notices.length
@@ -782,6 +870,22 @@ function App() {
               </button>
             ) : null,
           )}
+          {!preview &&
+            !(
+              demo &&
+              ["admin", "desk", "alex"].includes(me.email.split("@")[0]) &&
+              me.email.endsWith("@shelfwise.test")
+            ) && (
+              <button
+                onClick={() => {
+                  setMenu(false);
+                  open({ kind: "password" });
+                }}
+              >
+                <CircleUserRound />
+                {t("Change password", "تغییر رمز عبور")}
+              </button>
+            )}
         </nav>
         <div className="profile">
           <span>
@@ -833,6 +937,24 @@ function App() {
           </div>
         </header>
         <section className="content">
+          {preview && (
+            <div className="line preview">
+              <span>
+                {t(
+                  "Read-only demo · Sample data",
+                  "پیش‌نمایش فقط خواندنی · داده‌های نمونه",
+                )}
+              </span>
+              <button
+                onClick={() => {
+                  setDB(undefined);
+                  go(0);
+                }}
+              >
+                {t("Switch role", "تغییر نقش")}
+              </button>
+            </div>
+          )}
           {error && !modal && <p role="alert">{error}</p>}
           {page === 0 && (
             <>
