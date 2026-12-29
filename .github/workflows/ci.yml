@@ -4,7 +4,7 @@ permissions:
   contents: read
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -31,5 +31,5 @@ jobs:
         env:
           BASE_URL: http://127.0.0.1:5088
         run: pnpm test
-      - if: always()
+      - if: always() && hashFiles('.env') != ''
         run: docker compose down -v
