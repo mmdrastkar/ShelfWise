@@ -20,31 +20,28 @@ for (const width of [320, 390, 1440]) {
           lang === "en" ? "ltr" : "rtl",
         );
         await expect(footer).toHaveText(
-          lang === "en"
-            ? "Built by Mohammad Rastkar · Kyden Studio"
-            : "طراحی و توسعه: محمد رستکار | Kyden Studio",
+          "Built by Mohammad Rastkar · Kyden Studio",
         );
+        await expect(footer).toHaveAttribute("lang", "en");
+        await expect(footer).toHaveCSS("direction", "ltr");
         const bounds = await mark.evaluate((img: HTMLImageElement) => {
           const box = img.getBoundingClientRect();
           const frame = img.parentElement!.getBoundingClientRect();
           return {
             ratio: box.width / box.height,
-            centered:
-              Math.abs(
-                box.left + box.width / 2 - frame.left - frame.width / 2,
-              ) < 1 &&
-              Math.abs(
-                box.top + box.height / 2 - frame.top - frame.height / 2,
-              ) < 1,
-            wordmark:
-              box.top + 0.72 * box.height < frame.bottom &&
-              box.left + 0.28 * box.width > frame.left &&
-              box.right - 0.28 * box.width < frame.right,
+            naturalRatio: img.naturalWidth / img.naturalHeight,
+            bullOnly:
+              img.src.endsWith("/kyden-bull.webp") &&
+              box.top >= frame.top &&
+              box.bottom <= frame.bottom + 1 &&
+              box.left >= frame.left &&
+              box.right <= frame.right,
             fits: document.documentElement.scrollWidth <= innerWidth,
           };
         });
-        expect(bounds.ratio).toBeCloseTo(1.3, 2);
-        expect(bounds.centered && bounds.wordmark && bounds.fits).toBeTruthy();
+        expect(bounds.naturalRatio).toBeCloseTo(31 / 18, 3);
+        expect(bounds.ratio).toBeCloseTo(bounds.naturalRatio, 2);
+        expect(bounds.bullOnly && bounds.fits).toBeTruthy();
         if (
           process.env.CAPTURE &&
           width === 1440 &&

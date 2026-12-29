@@ -264,23 +264,15 @@ function App() {
                 </div>
               </>
             )}
-            <footer className="developer-credit">
-              <span aria-hidden="true">
-                <img
-                  src={import.meta.env.BASE_URL + "kyden-studio.webp"}
-                  width="520"
-                  height="400"
-                  alt=""
-                />
-              </span>
+            <footer className="developer-credit" lang="en" dir="ltr">
+              <img
+                src={import.meta.env.BASE_URL + "kyden-bull.webp"}
+                width="620"
+                height="360"
+                alt=""
+              />
               <div>
-                {t(
-                  "Built by Mohammad Rastkar · ",
-                  "طراحی و توسعه: محمد رستکار | ",
-                )}
-                <bdi dir="ltr" lang="en">
-                  Kyden Studio
-                </bdi>
+                Built by Mohammad Rastkar · <strong>Kyden Studio</strong>
               </div>
             </footer>
           </div>

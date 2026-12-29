@@ -237,24 +237,16 @@ input {
   line-height: 1.65;
   text-wrap: balance;
 }
-.developer-credit bdi {
+.developer-credit strong {
   font-weight: 700;
   white-space: nowrap;
 }
-/* Only the outer texture is clipped. Keep both the bull and カイデン intact. */
-.developer-credit > span {
-  flex: 0 0 72px;
-  height: 60px;
-  display: grid;
-  place-content: center;
-  overflow: hidden;
-  border-radius: 12px;
-  corner-shape: squircle;
-}
 .developer-credit img {
-  width: 136px;
-  max-width: none;
+  width: 72px;
+  flex: none;
   height: auto;
+  border-radius: 10px;
+  corner-shape: squircle;
 }
 .divider {
   display: flex;
